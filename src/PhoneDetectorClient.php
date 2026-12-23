@@ -30,10 +30,14 @@ class PhoneDetectorClient extends SharpApiClient
      * @return string Status URL for polling the job result
      * @throws GuzzleException
      * @api
+     *
+     * @deprecated The SharpAPI /content/detect_phones endpoint stops working on 2027-06-16.
      */
     public function detectPhones(
         string $content
     ): string {
+        trigger_error('detectPhones() is deprecated: the SharpAPI /content/detect_phones endpoint stops working on 2027-06-16.', E_USER_DEPRECATED);
+
         $response = $this->makeRequest('POST', '/content/detect_phones', array_filter([
             'content' => $content
         ], fn($v) => $v !== null));
